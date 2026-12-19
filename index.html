@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b3a">
+<meta name="description" content="GESTION FINANCE ÉCOLE SÉNÉGAL — Gestion des recettes, dépenses, inscriptions et rapports financiers des écoles élémentaires du Sénégal. Fonctionne hors ligne.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>GESTION FINANCE ÉCOLE SÉNÉGAL</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ======================= Écran de verrouillage (PIN local) ======================= -->
+<div class="ecran-connexion" id="ecran-connexion">
+  <form class="carte-connexion" id="form-connexion" autocomplete="off">
+    <div class="sceau">🔐</div>
+    <h1>GESTION FINANCE ÉCOLE SÉNÉGAL</h1>
+    <div class="sous" id="connexion-sous">Application de gestion financière scolaire — hors ligne</div>
+    <div class="pin-zone">
+      <label for="champ-pin">Code PIN</label>
+      <input type="password" id="champ-pin" inputmode="numeric" autocomplete="current-password"
+             placeholder="••••" maxlength="32" required>
+      <div class="pin-erreur" id="pin-erreur"></div>
+      <button class="btn btn-primaire" type="submit" style="width:100%">Déverrouiller</button>
+      <small class="muet texte-centre" id="connexion-info"></small>
+    </div>
+  </form>
+</div>
+
+<!-- ======================= En-tête ======================= -->
+<header class="entete">
+  <button class="btn btn-ico btn-burger" id="btn-burger" aria-label="Menu" style="background:#ffffff1f;border-color:#ffffff33;color:#fff">☰</button>
+  <div class="marque">
+    <div class="logo-mini" id="logo-ecole">🏫</div>
+    <div>
+      <div class="titre-app" id="titre-app">GESTION FINANCE ÉCOLE SÉNÉGAL</div>
+      <div class="sous-app" id="sous-app">Chargement…</div>
+    </div>
+  </div>
+  <div class="droite">
+    <span class="indicateur-sync" id="indicateur-sync" hidden aria-live="polite" title="Sauvegarde / synchronisation"></span>
+    <button class="pastille" id="btn-annee" title="Changer d'année scolaire">📅 <span id="annee-courante">—</span></button>
+    <button class="pastille" id="btn-utilisateur" title="Compte connecté">👤 <span id="nom-utilisateur">—</span></button>
+    <button class="pastille" id="btn-verrouiller" title="Verrouiller l'application">🔒</button>
+  </div>
+</header>
+
+<!-- ======================= Navigation latérale ======================= -->
+<nav class="nav-laterale" id="nav-laterale" aria-label="Navigation principale">
+  <a class="nav-lien" href="#/tableau-de-bord" data-route="tableau-de-bord"><span class="ico">📊</span> Tableau de bord</a>
+
+  <div class="groupe">Gestion</div>
+  <a class="nav-lien" href="#/etablissement" data-route="etablissement"><span class="ico">🏫</span> Établissement</a>
+  <a class="nav-lien" href="#/classes" data-route="classes"><span class="ico">👦</span> Classes et élèves</a>
+  <a class="nav-lien" href="#/inscriptions" data-route="inscriptions"><span class="ico">🧾</span> Inscriptions et encaissements</a>
+  <a class="nav-lien" href="#/recettes" data-route="recettes"><span class="ico">💰</span> Autres recettes</a>
+  <a class="nav-lien" href="#/depenses" data-route="depenses"><span class="ico">🧮</span> Dépenses et factures</a>
+  <a class="nav-lien" href="#/journal" data-route="journal"><span class="ico">📒</span> Journal de caisse</a>
+  <a class="nav-lien" href="#/rapports" data-route="rapports"><span class="ico">📄</span> Rapports</a>
+
+  <div class="groupe">Système</div>
+  <a class="nav-lien" href="#/sauvegarde" data-route="sauvegarde"><span class="ico">💾</span> Sauvegarde et restauration</a>
+  <a class="nav-lien" href="#/parametres" data-route="parametres"><span class="ico">⚙️</span> Paramètres</a>
+  <a class="nav-lien" href="#/notes-mise-a-jour" data-route="notes-mise-a-jour"><span class="ico">🆕</span> Notes de mise à jour</a>
+  <a class="nav-lien" href="#/a-propos" data-route="a-propos"><span class="ico">ℹ️</span> À propos</a>
+</nav>
+
+<!-- ======================= Zone principale ======================= -->
+<main class="zone-principale" id="vue">
+  <div class="vide"><span class="ico">⏳</span>Chargement de l'application…</div>
+</main>
+
+<footer class="pied-app" id="pied-app">
+  <div><strong id="copyright-pied">© 2026 Amadou Top — GESTION FINANCE ÉCOLE SÉNÉGAL — Version 1.7.3</strong></div>
+  <div class="petit" style="margin-top:3px">Développé par <span id="dev-pied">Amadou Top</span> · Support : <span id="support-pied">coursdetop@gmail.com</span> · Fonctionne hors ligne</div>
+</footer>
+
+<!-- ======================= Barre mobile ======================= -->
+<div class="barre-mobile no-print">
+  <a href="#/tableau-de-bord" data-route="tableau-de-bord"><span class="ico">📊</span>Tableau</a>
+  <a href="#/inscriptions" data-route="inscriptions"><span class="ico">🧾</span>Encaisser</a>
+  <a href="#/depenses" data-route="depenses"><span class="ico">🧮</span>Dépense</a>
+  <a href="#/journal" data-route="journal"><span class="ico">📒</span>Journal</a>
+  <a href="#/rapports" data-route="rapports"><span class="ico">📄</span>Rapports</a>
+</div>
+
+<!-- Conteneurs globaux -->
+<div class="voile" id="voile-modale"><div class="modale" id="modale"></div></div>
+<div class="zone-toasts" id="zone-toasts"></div>
+
+<!-- ======================= Bibliothèques locales (hors ligne) ======================= -->
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+
+<!-- ======================= Application ======================= -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/compute.js"></script>
+<script src="js/db.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/sauvegarde-auto.js"></script>
+<script src="js/entete.js"></script>
+<script src="js/livraison.js"></script>
+<script src="js/export.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/controles.js"></script>
+<script src="js/documents.js"></script>
+<script src="js/import-eleves.js"></script>
+<script src="js/import-depenses.js"></script>
+<script src="js/synchronisation.js"></script>
+<script src="js/synchro-en-ligne.js"></script>
+<script src="js/modules/dashboard.js"></script>
+<script src="js/modules/etablissement.js"></script>
+<script src="js/modules/classes.js"></script>
+<script src="js/modules/inscriptions.js"></script>
+<script src="js/modules/recettes.js"></script>
+<script src="js/modules/depenses.js"></script>
+<script src="js/modules/journal.js"></script>
+<script src="js/modules/rapports.js"></script>
+<script src="js/modules/sauvegarde.js"></script>
+<script src="js/modules/parametres.js"></script>
+<script src="js/modules/apropos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

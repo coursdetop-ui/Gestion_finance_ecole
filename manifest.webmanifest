@@ -1,0 +1,26 @@
+{
+  "name": "GESTION FINANCE ÉCOLE SÉNÉGAL",
+  "short_name": "GFE Sénégal",
+  "description": "Gestion financière des écoles élémentaires du Sénégal : recettes, dépenses, inscriptions, reçus, rapports et sauvegardes. Fonctionne entièrement hors ligne.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b6b3a",
+  "theme_color": "#0b6b3a",
+  "categories": ["finance", "education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Encaisser une inscription", "short_name": "Encaisser", "url": "./index.html#/inscriptions", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Nouvelle dépense", "short_name": "Dépense", "url": "./index.html#/depenses", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Journal de caisse", "short_name": "Journal", "url": "./index.html#/journal", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Rapports", "short_name": "Rapports", "url": "./index.html#/rapports", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
